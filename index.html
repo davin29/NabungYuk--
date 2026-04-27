@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NabungYuk!</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>💰NabungYuk!</h2>
+        <div class="nav-icons">
+            <button onclick="toggleSettings()">⚙️</button>
+        </div>
+    </nav>
+    <div class="quote-container" id="randomQuote">Memuat motivasi...</div>
+
+    <div class="container">
+        <div id="savingsList"></div>
+
+        <div id="emptyState" style="display: none;">
+            <div>📋</div>
+            <p style="font-weight: 600; font-size: 18px; margin-bottom: 5px;">Belum ada target nih...</p>
+            <p style="font-size: 14px;">Tekan tanda <b>plus (+)</b> di kanan bawah<br>untuk menambah target pertama kamu!</p>
+        </div>
+    </div>
+
+    <button class="fab" onclick="toggleModal(true)">+</button>
+
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="toggleModal(false)">×</button>
+            <h3 style="margin-top:0">Target Baru 🎯</h3>
+            <div class="input-group">
+                <label>Nama Barang / Impian</label>
+                <input type="text" id="itemName">
+            </div>
+            <div class="input-group">
+                <label>Harga Total (Rp)</label>
+                <input type="number" id="totalPrice">
+            </div>
+            <div style="display:flex; gap:10px">
+                <div class="input-group" style="flex:1">
+                    <label>Rencana Nabung</label>
+                    <select id="saveType">
+                        <option value="day">Harian</option>
+                        <option value="week">Mingguan</option>
+                        <option value="month">Bulanan</option>
+                    </select>
+                </div>
+                <div class="input-group" style="flex:1">
+                    <label>Nominal (Rp)</label>
+                    <input type="number" id="nominalStep">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Foto Barang (Opsional)</label>
+                <input type="file" id="imageFile" accept="image/*">
+            </div>
+            <button class="btn-act btn-plus" style="width:100%; font-size:16px" onclick="createNewTarget()">Simpan Sekarang</button>
+        </div>
+    </div>
+
+    <div class="settings-menu" id="settingsMenu">
+        <h3 style="margin-top:0">Pengaturan ⚙️</h3>
+        <hr border="0" style="border-top:1px solid var(--border); margin: 20px 0;">
+        
+        <div class="input-group">
+            <label>Mode Tampilan</label>
+            <button class="btn-act" onclick="toggleDarkMode()" style="width:100%; background:var(--border); color:var(--text-main)">Ganti Tema 🌓</button>
+        </div>
+
+        <div class="input-group">
+            <label>Warna Tema Utama</label>
+            <input type="color" id="themeColor" value="#FF9800" style="height: 45px; cursor: pointer;" onchange="changeThemeColor(this.value)">
+        </div>
+
+        <div class="input-group">
+            <label>Waktu Pengingat Harian</label>
+            <div style="display: flex; gap: 5px;">
+                <input type="time" id="notifTime" onchange="saveNotifTime()">
+                <button class="btn-act btn-plus" onclick="testNotif()" style="padding: 5px 10px; font-size: 11px;">Test</button>
+            </div>
+            <p id="notifStatus" style="font-size: 10px; margin-top: 5px; color: var(--success); display: none;">✅ Pengingat aktif!</p>
+        </div>
+
+        <button class="btn-act btn-minus" style="width:100%; margin-top:30px" onclick="toggleSettings()">Tutup</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
